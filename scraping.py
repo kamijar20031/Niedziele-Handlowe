@@ -25,7 +25,7 @@ file.write("dates = [\n")
 y = datetime.date.today().year
 for year in range(y, y + 4):
     print("----------")
-    response = requests.get(f"https://www.kalendarzswiat.pl/kalendarz/{y}", verify=False)
+    response = requests.get(f"https://www.kalendarzswiat.pl/kalendarz/{year}", verify=False)
     soup = BeautifulSoup(response.content, "lxml")
 
     just_months = soup.find("div", class_="just-months")
